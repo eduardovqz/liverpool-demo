@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Liverpool</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pk:#E6007E;--pkd:#B8005F;--pks:#FFF0F7;--pkb:rgba(230,0,126,.18);
+  --g1:#F5F5F5;--g2:#E8E8E8;--g4:#AAAAAA;--g6:#666;--g9:#1A1A1A;
+  --gd:#C9943A;--gr:#1A8C5B;--rd:#D63031;
+  --f:-apple-system,'Segoe UI',system-ui,sans-serif
+}
+body{font-family:var(--f);background:var(--g1);color:var(--g9);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* HEADER */
+.hdr{background:var(--pk);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(230,0,126,.3)}
+.ht{display:flex;align-items:center;padding:10px 14px 4px;gap:8px}
+.logo{font-size:20px;font-weight:900;color:#fff;letter-spacing:-.5px}
+.logo span{opacity:.55}
+.store{font-size:11px;color:rgba(255,255,255,.85);font-weight:500}
+.hicons{display:flex;gap:12px;align-items:center;margin-left:auto}
+.hico{position:relative;cursor:pointer;font-size:20px;color:#fff}
+.hbg{position:absolute;top:-5px;left:10px;background:var(--rd);color:#fff;font-size:9px;font-weight:800;min-width:15px;height:15px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.lb{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;padding:4px 10px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:700}
+.sw{padding:6px 14px 12px}
+.stabs{display:flex;gap:8px;margin-bottom:8px}
+.stab{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:rgba(255,255,255,.18);color:rgba(255,255,255,.8);transition:all .2s}
+.stab.active{background:#fff;color:var(--pk)}
+.srow{display:flex;gap:8px}
+.siw{position:relative;flex:1}
+.si{width:100%;padding:11px 36px 11px 36px;border:none;border-radius:20px;font-size:14px;background:#fff;color:var(--g9);outline:none}
+.sii{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--g4);pointer-events:none}
+.sbtn{background:var(--pkd);color:#fff;border:none;border-radius:20px;padding:11px 16px;cursor:pointer;font-size:13px;font-weight:700;white-space:nowrap}
+.vz{display:none;margin-top:4px}
+.vz.on{display:block}
+.ua{border:2px dashed rgba(255,255,255,.45);border-radius:10px;padding:18px;text-align:center;cursor:pointer;background:rgba(255,255,255,.1);color:rgba(255,255,255,.9);font-size:13px;transition:all .2s}
+.ua:hover,.ua.dg{border-color:#fff;background:rgba(255,255,255,.2)}
+#fi{display:none}
+.pvi{width:70px;height:70px;object-fit:cover;border-radius:8px;margin:0 auto 6px;display:block}
+
+/* SCREENS */
+.scr{display:none;padding-bottom:82px}
+.scr.on{display:block}
+
+/* HOME */
+.hs{display:none}.hs.on{display:block}
+.hdots{display:flex;justify-content:center;gap:6px;padding:7px 0 4px}
+.hd{width:6px;height:6px;border-radius:50%;background:var(--g2);cursor:pointer;transition:all .2s}
+.hd.on{background:var(--pk);width:18px;border-radius:3px}
+.sec{padding:12px 14px 0}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.st{font-size:16px;font-weight:800}
+.sl{font-size:12px;color:var(--pk);font-weight:600;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;background:#fff;border:2px solid var(--pkb);border-radius:20px;padding:7px 13px;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.07);transition:all .2s}
+.chip:hover{border-color:var(--pk);background:var(--pks)}
+.ci{font-size:15px}
+.ct{font-size:12px;font-weight:700;color:var(--g9);white-space:nowrap}
+.promo{margin:0 14px 12px;background:linear-gradient(135deg,var(--pk),var(--pkd));border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.pt{color:#fff;font-size:15px;font-weight:800}
+.ps{color:rgba(255,255,255,.9);font-size:12px}
+.pi{font-size:30px}
+.tsc{display:flex;gap:10px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none}
+.tsc::-webkit-scrollbar{display:none}
+.tc{flex-shrink:0;width:136px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);cursor:pointer}
+.tc img{width:100%;aspect-ratio:1;object-fit:cover}
+.tcb{padding:7px}
+.tcn{font-size:11px;font-weight:600;line-height:1.3;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tcp{font-size:13px;font-weight:800;color:var(--pk)}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:0 14px 14px}
+.cc{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:16/9;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.cc>div{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:46px;transition:transform .3s}
+.cc:hover>div{transform:scale(1.05)}
+.ccl{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.65));padding:18px 10px 8px;color:#fff;font-size:13px;font-weight:700}
+
+/* EXPLORE */
+.egrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:10px 10px 0}
+.ec{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
+.ec>div{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;transition:transform .3s}
+.ec:hover>div{transform:scale(1.05)}
+.ecl{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.62));padding:18px 10px 8px;color:#fff;font-size:13px;font-weight:700}
+
+/* RESULTS */
+.rb{padding:10px 14px 6px;display:flex;justify-content:space-between;align-items:center}
+.rc{font-size:13px;color:var(--g6)}
+.rc strong{color:var(--g9);font-size:14px}
+.cfbar{display:flex;gap:7px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none}
+.cfbar::-webkit-scrollbar{display:none}
+.cf{flex-shrink:0;padding:6px 13px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:2px solid var(--g2);background:#fff;color:var(--g6);transition:all .2s}
+.cf.on{background:var(--pk);color:#fff;border-color:var(--pk)}
+.aib{margin:0 14px 10px;background:var(--pks);border:1.5px solid var(--pkb);border-radius:10px;padding:10px 12px;display:flex;gap:8px;align-items:flex-start}
+.aib.hid{display:none}
+.aii{font-size:16px;flex-shrink:0;margin-top:1px}
+.ait{font-size:12px;color:#8B0050;line-height:1.5}
+.ait strong{font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 14px 10px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);cursor:pointer;transition:transform .2s,box-shadow .2s;animation:fu .3s ease both}
+.card:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.cw{position:relative;aspect-ratio:1;background:var(--g1);overflow:hidden}
+.ci2{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover .ci2{transform:scale(1.04)}
+.cbg{position:absolute;top:7px;left:7px;background:var(--rd);color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:20px}
+.cbg.nw{background:var(--gr)}
+.cbg.ht{background:var(--gd)}
+.cbg.lx{background:#1a1a1a}
+.mp{position:absolute;top:7px;right:7px;background:var(--gr);color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:20px}
+.fvb{position:absolute;bottom:7px;right:7px;background:#fff;border:none;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .2s}
+.fvb:hover{transform:scale(1.2)}
+.cb{padding:9px 10px 11px}
+.cca{font-size:9px;color:var(--pk);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.cn{font-size:12px;font-weight:700;line-height:1.3;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cbr{font-size:10px;color:var(--g4);margin-bottom:4px}
+.cpr{font-size:15px;font-weight:800;color:var(--pk)}
+.col{font-size:10px;color:var(--g4);text-decoration:line-through}
+.cms{font-size:9px;color:var(--gr);font-weight:700;margin-top:2px}
+.crs{margin-top:5px;font-size:10px;color:#8B0050;background:var(--pks);padding:3px 7px;border-radius:4px;line-height:1.4}
+
+/* LOADING EMPTY */
+.ld{display:none;text-align:center;padding:50px 16px}
+.ld.on{display:block}
+.sp{width:32px;height:32px;border:3px solid var(--g2);border-top-color:var(--pk);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px}
+.lt{font-size:14px;font-weight:700}
+.ls{font-size:12px;color:var(--g4);margin-top:4px}
+.emp{display:none;text-align:center;padding:60px 16px}
+.emp.on{display:block}
+.ei{font-size:48px;margin-bottom:10px}
+.et{font-size:16px;font-weight:800;margin-bottom:6px}
+.es{font-size:13px;color:var(--g4)}
+
+/* CREDIT */
+.ccard{background:linear-gradient(135deg,var(--pk),var(--pkd));border-radius:16px;padding:20px;margin:14px;color:#fff;position:relative;overflow:hidden}
+.ccard::after{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1)}
+.cl{font-size:11px;opacity:.8;margin-bottom:3px}
+.ca{font-size:32px;font-weight:800;margin-bottom:12px}
+.cr{display:flex;justify-content:space-between}
+.cil{font-size:10px;opacity:.7}
+.civ{font-size:13px;font-weight:700}
+.cacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 14px 14px}
+.cat2{background:#fff;border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.07);transition:transform .2s}
+.cat2:hover{transform:translateY(-2px)}
+.cai{font-size:24px;margin-bottom:6px}
+.cal{font-size:11px;font-weight:700}
+.cpr2{background:var(--pks);border:1.5px solid var(--pkb);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:center;margin:0 14px 10px;cursor:pointer}
+.cpi{font-size:28px;flex-shrink:0}
+.cpt{font-size:13px;font-weight:700}
+.cps{font-size:11px;color:var(--g6);margin-top:2px}
+
+/* SERVICES */
+.svgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px 14px}
+.sv{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.07);cursor:pointer;transition:transform .2s}
+.sv:hover{transform:translateY(-2px)}
+.svi{font-size:32px;margin-bottom:8px}
+.svn{font-size:13px;font-weight:700;margin-bottom:4px}
+.svd{font-size:11px;color:var(--g6);line-height:1.4}
+
+/* PROFILE */
+.ph{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:16px;margin:14px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--pk),var(--pkd));display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;font-weight:800;flex-shrink:0}
+.pn{font-size:18px;font-weight:800}
+.pk2{font-size:12px;color:var(--pk);font-weight:700}
+.pm{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);margin:0 14px}
+.pmi{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--g1);cursor:pointer;transition:background .2s}
+.pmi:hover{background:var(--g1)}
+.pmi:last-child{border-bottom:none}
+.pmii{font-size:20px;width:28px;text-align:center}
+.pmil{flex:1;font-size:14px;font-weight:600}
+.pmar{color:var(--g4);font-size:12px}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:flex-end}
+.mo.on{display:flex}
+.md{background:#fff;border-radius:22px 22px 0 0;width:100%;max-height:90vh;overflow-y:auto;animation:su .3s ease}
+.mh{width:36px;height:4px;background:var(--g2);border-radius:2px;margin:10px auto 0}
+.mi{width:100%;aspect-ratio:1;object-fit:cover}
+.mb{padding:14px 14px 20px}
+.mcat{font-size:10px;color:var(--pk);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.mn{font-size:19px;font-weight:800;margin-bottom:3px;line-height:1.2}
+.mbr{font-size:12px;color:var(--g4);margin-bottom:10px}
+.mpr{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
+.mpc{font-size:26px;font-weight:800;color:var(--pk)}
+.mol{font-size:14px;color:var(--g4);text-decoration:line-through}
+.mdc{font-size:13px;color:var(--rd);font-weight:800}
+.mms{font-size:12px;color:var(--gr);font-weight:700;margin-bottom:12px}
+.mts{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.mtg{background:var(--pks);color:var(--pk);font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px}
+.mds{font-size:13px;color:var(--g6);line-height:1.6;margin-bottom:12px}
+.mwy{background:var(--pks);border-left:3px solid var(--pk);border-radius:0 8px 8px 0;padding:9px 12px;font-size:12px;color:#8B0050;margin-bottom:14px;line-height:1.5;display:none}
+.mwy.on{display:block}
+.abt{width:100%;background:var(--pk);color:#fff;border:none;border-radius:20px;padding:15px;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:8px;transition:background .2s}
+.abt:hover{background:var(--pkd)}
+.cbt{width:100%;background:none;border:2px solid var(--g2);border-radius:20px;padding:12px;font-size:14px;color:var(--g6);cursor:pointer;font-weight:700}
+
+/* BOTTOM NAV */
+.bn{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--g2);display:flex;z-index:100;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px 0 7px;cursor:pointer;color:var(--g4);font-size:10px;font-weight:600;gap:2px;border:none;background:none;transition:color .2s;position:relative}
+.ni.on{color:var(--pk)}
+.ni.on::after{content:'';position:absolute;bottom:0;left:25%;right:25%;height:2px;background:var(--pk);border-radius:1px 1px 0 0}
+.nio{font-size:21px;line-height:1}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+
+/* Vista tipo celular aun cuando se abra desde PC */
+html {
+  background: #d9d9d9;
+}
+
+body {
+  max-width: 430px;
+  margin: 0 auto;
+  box-shadow: 0 0 35px rgba(0,0,0,.25);
+  position: relative;
+}
+
+/* Ajusta la barra inferior fija para que no ocupe toda la pantalla de PC */
+.bn {
+  max-width: 430px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: 100%;
+}
+
+/* Ajusta modales para mantener experiencia tipo app móvil */
+.mo {
+  max-width: 430px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: 100%;
+}
+
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="ht">
+    <div><div class="logo">Liverpool<span>·</span></div><div class="store">📍 Galerías Guadalajara</div></div>
+    <div class="hicons">
+      <button class="lb" id="lb" onclick="toggleLang()">🌐 EN</button>
+      <div class="hico" onclick="showFavs()">♡<span class="hbg" id="fc">0</span></div>
+      <div class="hico" onclick="goCart()">🛍<span class="hbg" id="cc2">0</span></div>
+    </div>
+  </div>
+  <div class="sw">
+    <div class="stabs">
+      <button class="stab active" id="t1" onclick="switchTab('text')">🔍 Texto</button>
+      <button class="stab" id="t2" onclick="switchTab('visual')">📷 Visual</button>
+    </div>
+    <div id="tb">
+      <div class="srow">
+        <div class="siw"><span class="sii">🔍</span><input class="si" id="si" type="text" placeholder="Buscar por producto y más..." onkeydown="if(event.key==='Enter')doSearch()"></div>
+        <button class="sbtn" onclick="doSearch()">Buscar</button>
+      </div>
+    </div>
+    <div class="vz" id="vb">
+      <div class="ua" id="ua" onclick="document.getElementById('fi').click()" ondragover="event.preventDefault();this.classList.add('dg')" ondragleave="this.classList.remove('dg')" ondrop="handleDrop(event)">
+        <div id="uc"><div style="font-size:26px;margin-bottom:5px">📷</div><div>Sube o arrastra una foto para buscar productos similares</div></div>
+      </div>
+      <input type="file" id="fi" accept="image/*" onchange="handleFile(this)">
+    </div>
+  </div>
+</header>
+
+<!-- HOME -->
+<div class="scr on" id="scrHome">
+  <div>
+    <div class="hs on" id="hs0"><div style="background:linear-gradient(135deg,#006847,#1a472a,#CE1126);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px"><div><div style="font-size:52px;margin-bottom:6px">🏆⚽🇲🇽</div><div style="color:#fff;font-size:22px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.5)">Mundial 2026</div><div style="color:rgba(255,255,255,.9);font-size:13px;margin:4px 0 12px">¡Viste el orgullo verde! · Hasta 9 MSI</div><button style="background:var(--pk);color:#fff;border:none;border-radius:20px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer" onclick="doSearch('jersey selección mexicana mundial 2026')">Ver colección</button></div></div></div>
+    <div class="hs" id="hs1"><div style="background:linear-gradient(135deg,#8B2FC9,#E6007E);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px"><div><div style="font-size:44px;margin-bottom:6px">👔🎁</div><div style="color:#fff;font-size:20px;font-weight:900">Día del Padre</div><div style="color:rgba(255,255,255,.9);font-size:13px;margin:4px 0 12px">El regalo que merece · Hasta 18 MSI</div><button style="background:var(--pk);color:#fff;border:none;border-radius:20px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer" onclick="doSearch('regalo papá día del padre reloj perfume traje')">Ver regalos</button></div></div></div>
+    <div class="hs" id="hs2"><div style="background:linear-gradient(135deg,#006994,#00A8CC);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px"><div><div style="font-size:44px;margin-bottom:6px">👙☀️🌊</div><div style="color:#fff;font-size:20px;font-weight:900">Moda Verano 2026</div><div style="color:rgba(255,255,255,.9);font-size:13px;margin:4px 0 12px">Nueva colección · Looks de playa</div><button style="background:var(--pk);color:#fff;border:none;border-radius:20px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer" onclick="doSearch('ropa verano playa vacaciones mujer bikini')">Explorar</button></div></div></div>
+    <div class="hs" id="hs3"><div style="background:linear-gradient(135deg,#1a1a1a,#3d3d3d);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px"><div><div style="font-size:44px;margin-bottom:6px">💍✨</div><div style="color:#fff;font-size:20px;font-weight:900">Alta Joyería</div><div style="color:rgba(255,255,255,.9);font-size:13px;margin:4px 0 12px">Brillantes para momentos eternos</div><button style="background:var(--pk);color:#fff;border:none;border-radius:20px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer" onclick="doSearch('joyería diamantes anillo collar lujo')">Ver joyería</button></div></div></div>
+    <div class="hdots"><div class="hd on" onclick="goslide(0)"></div><div class="hd" onclick="goslide(1)"></div><div class="hd" onclick="goslide(2)"></div><div class="hd" onclick="goslide(3)"></div></div>
+  </div>
+  <div class="sec"><div class="sh"><div class="st">🔥 Búsquedas de temporada</div></div></div>
+  <div class="chips">
+    <div class="chip" onclick="doSearch('jersey selección mexicana mundial 2026')"><span class="ci">⚽</span><span class="ct">Mundial 2026</span></div>
+    <div class="chip" onclick="doSearch('regalo papá día del padre reloj perfume')"><span class="ci">👔</span><span class="ct">Regalo papá</span></div>
+    <div class="chip" onclick="doSearch('vestido boda playa elegante mujer')"><span class="ci">💒</span><span class="ct">Boda playa</span></div>
+    <div class="chip" onclick="doSearch('ropa verano vacaciones playa mujer bikini')"><span class="ci">☀️</span><span class="ct">Look verano</span></div>
+    <div class="chip" onclick="doSearch('cafetera espresso cocina regalo')"><span class="ci">☕</span><span class="ct">Cafetera</span></div>
+    <div class="chip" onclick="doSearch('gym fitness leggings entrenamiento mujer')"><span class="ci">🏋️</span><span class="ct">Outfit gym</span></div>
+    <div class="chip" onclick="doSearch('celular smartphone iPhone Samsung nuevo')"><span class="ci">📱</span><span class="ct">Celular nuevo</span></div>
+    <div class="chip" onclick="doSearch('perfume fragancia lujo regalo mujer hombre')"><span class="ci">🌸</span><span class="ct">Perfumes</span></div>
+    <div class="chip" onclick="doSearch('joyería reloj anillo collar diamante')"><span class="ci">💍</span><span class="ct">Joyería</span></div>
+    <div class="chip" onclick="doSearch('bebé baby shower carriola ropa recién nacido')"><span class="ci">👶</span><span class="ct">Baby shower</span></div>
+  </div>
+  <div class="promo" onclick="doSearch('meses sin intereses tarjeta liverpool')">
+    <div><div class="pt">Hasta 18 MSI con Tarjeta Liverpool</div><div class="ps">En miles de productos seleccionados</div></div>
+    <div class="pi">💳</div>
+  </div>
+  <div class="sec"><div class="sh"><div class="st">⚽ Colección Mundial 2026</div><div class="sl" onclick="doSearch('mundial 2026 jersey deportes selección')">Ver todo →</div></div></div>
+  <div class="tsc" id="tsc"></div>
+  <div class="sec"><div class="sh"><div class="st">Explorar departamentos</div></div></div>
+  <div class="cgrid">
+    <div class="cc" onclick="navTo('Explore')"><div style="background:linear-gradient(135deg,#E91E63,#9C27B0)">👗</div><div class="ccl">Mujer</div></div>
+    <div class="cc" onclick="navTo('Explore')"><div style="background:linear-gradient(135deg,#1565C0,#283593)">👔</div><div class="ccl">Hombre</div></div>
+    <div class="cc" onclick="navTo('Explore')"><div style="background:linear-gradient(135deg,#00897B,#004D40)">📱</div><div class="ccl">Electrónica</div></div>
+    <div class="cc" onclick="navTo('Explore')"><div style="background:linear-gradient(135deg,#F57F17,#E65100)">🛋️</div><div class="ccl">Hogar y Muebles</div></div>
+  </div>
+</div>
+
+<!-- EXPLORE -->
+<div class="scr" id="scrExplore">
+  <div style="padding:12px 14px 6px;font-size:16px;font-weight:800">Todos los departamentos</div>
+  <div class="egrid" id="egrid"></div>
+</div>
+
+<!-- SEARCH RESULTS -->
+<div class="scr" id="scrSearch">
+  <div class="rb"><div class="rc" id="rc"><strong>0</strong> resultados</div></div>
+  <div class="cfbar" id="cfbar"></div>
+  <div class="aib hid" id="aib"><div class="aii">✦</div><div class="ait" id="ait"></div></div>
+  <div class="ld" id="ld"><div class="sp"></div><div class="lt">Analizando tu búsqueda...</div><div class="ls">La IA está entendiendo lo que necesitas</div></div>
+  <div class="emp" id="emp"><div class="ei">🔍</div><div class="et">Sin resultados</div><div class="es">Intenta con otras palabras o categoría</div></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- CREDIT -->
+<div class="scr" id="scrCredit">
+  <div class="ccard"><div class="cl">Crédito disponible</div><div class="ca">$45,000</div><div class="cr"><div><div class="cil">Saldo a pagar</div><div class="civ">$3,240</div></div><div><div class="cil">Próximo corte</div><div class="civ">28 Jun</div></div><div><div class="cil">Tarjeta</div><div class="civ">**** 4821</div></div></div></div>
+  <div class="cacts"><div class="cat2"><div class="cai">💳</div><div class="cal">Pagar</div></div><div class="cat2"><div class="cai">📊</div><div class="cal">Estado de cuenta</div></div><div class="cat2"><div class="cai">🏦</div><div class="cal">Domiciliar</div></div></div>
+  <div class="cpr2" onclick="doSearch('meses sin intereses')"><div class="cpi">✨</div><div><div class="cpt">Hasta 18 MSI en toda la tienda</div><div class="cps">Con tu Tarjeta Liverpool · Aplican restricciones</div></div></div>
+  <div class="cpr2" style="background:#fff;border-color:var(--g2)"><div class="cpi">🎯</div><div><div class="cpt">Liverpool Premier</div><div class="cps">Entrega mismo día · Devoluciones gratis</div></div></div>
+</div>
+
+<!-- SERVICES -->
+<div class="scr" id="scrServices">
+  <div style="padding:12px 14px 0;font-size:16px;font-weight:800">Servicios Liverpool</div>
+  <div class="svgrid">
+    <div class="sv"><div class="svi">✈️</div><div class="svn">Viajes</div><div class="svd">Vuelos, hoteles y paquetes</div></div>
+    <div class="sv"><div class="svi">🌸</div><div class="svn">Flores</div><div class="svd">Arreglos y ramos a domicilio</div></div>
+    <div class="sv"><div class="svi">🛡️</div><div class="svn">Seguros</div><div class="svd">Protección para lo que importa</div></div>
+    <div class="sv"><div class="svi">🎁</div><div class="svn">Lista de regalos</div><div class="svd">Bodas, XV años y más</div></div>
+    <div class="sv"><div class="svi">🔧</div><div class="svn">Instalación</div><div class="svd">TV, electrodomésticos y más</div></div>
+    <div class="sv"><div class="svi">📱</div><div class="svn">Tiempo aire</div><div class="svd">Recargas Telcel, AT&T y más</div></div>
+    <div class="sv"><div class="svi">🚗</div><div class="svn">Automotriz</div><div class="svd">Accesorios y refacciones</div></div>
+    <div class="sv"><div class="svi">🎓</div><div class="svn">Educación</div><div class="svd">Cursos y certificaciones</div></div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="scr" id="scrProfile">
+  <div class="ph"><div class="av">J</div><div><div class="pn">Hola, Jorge 👋</div><div class="pk2">Tarjeta Liverpool Premier</div></div></div>
+  <div class="pm">
+    <div class="pmi"><span class="pmii">📦</span><span class="pmil">Mis pedidos</span><span class="pmar">›</span></div>
+    <div class="pmi"><span class="pmii">❤️</span><span class="pmil">Favoritos</span><span class="pmar">›</span></div>
+    <div class="pmi"><span class="pmii">📍</span><span class="pmil">Mis direcciones</span><span class="pmar">›</span></div>
+    <div class="pmi"><span class="pmii">🎁</span><span class="pmil">Mis listas</span><span class="pmar">›</span></div>
+    <div class="pmi"><span class="pmii">⭐</span><span class="pmil">Reseñas</span><span class="pmar">›</span></div>
+    <div class="pmi"><span class="pmii">🔔</span><span class="pmil">Notificaciones</span><span class="pmar">›</span></div>
+    <div class="pmi"><span class="pmii">⚙️</span><span class="pmil">Configuración</span><span class="pmar">›</span></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bn">
+  <button class="ni on" id="navHome" onclick="navTo('Home')"><span class="nio">🏠</span><span>Inicio</span></button>
+  <button class="ni" id="navExplore" onclick="navTo('Explore')"><span class="nio">🔍</span><span>Explorar</span></button>
+  <button class="ni" id="navCredit" onclick="navTo('Credit')"><span class="nio">💳</span><span>Crédito</span></button>
+  <button class="ni" id="navServices" onclick="navTo('Services')"><span class="nio">⊞</span><span>Servicios</span></button>
+  <button class="ni" id="navProfile" onclick="navTo('Profile')"><span class="nio">👤</span><span>Mi cuenta</span></button>
+</nav>
+
+<!-- MODAL -->
+<div class="mo" id="mo" onclick="if(event.target===this)closeModal()">
+  <div class="md">
+    <div class="mh"></div>
+    <img class="mi" id="mi" src="" alt="" onerror="this.style.opacity='0'">
+    <div class="mb">
+      <div class="mcat" id="mcat"></div>
+      <div class="mn" id="mn"></div>
+      <div class="mbr" id="mbr"></div>
+      <div class="mpr"><div class="mpc" id="mpc"></div><div class="mol" id="mol"></div><div class="mdc" id="mdc"></div></div>
+      <div class="mms" id="mms"></div>
+      <div class="mts" id="mts"></div>
+      <div class="mds" id="mds"></div>
+      <div class="mwy" id="mwy"></div>
+      <button class="abt" onclick="addToCart()">🛍 Agregar al carrito</button>
+      <button class="cbt" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const P=[
+{id:1,cat:"Deportes",sub:"Fútbol",name:"Jersey Selección Mexicana Local 2026",brand:"Adidas",price:1890,old:2400,msi:"9 MSI",badge:"Hot",tags:["jersey","selección","mexico","mundial","fútbol","verde","deporte","orgullo","2026"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMDA2ODQ3Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojQ0UxMTI2Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKavTwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+SmVyc2V5IFNlbGVjY2nDs24gTWV4Li4uPC90ZXh0Pjwvc3ZnPg==",desc:"Jersey oficial Selección Mexicana Mundial 2026. Tela Aeroready que elimina la humedad. Corte slim."},
+{id:2,cat:"Deportes",sub:"Fútbol",name:"Jersey Selección Mexicana Visita 2026",brand:"Adidas",price:1890,old:2400,msi:"9 MSI",badge:"Hot",tags:["jersey","selección","mexico","mundial","fútbol","negro","visita","2026"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMzMzJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKavTwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+SmVyc2V5IFNlbGVjY2nDs24gTWV4Li4uPC90ZXh0Pjwvc3ZnPg==",desc:"Jersey visitante negro con detalles verde y rojo. Edición especial Mundial 2026."},
+{id:3,cat:"Deportes",sub:"Fútbol",name:"Balón Oficial FIFA World Cup 2026",brand:"Adidas",price:2800,old:3500,msi:"6 MSI",badge:"−20%",tags:["balón","fútbol","mundial","FIFA","2026","oficial","deporte"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMDA2ODQ3Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMWE0NzJhJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKavTwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+QmFsw7NuIE9maWNpYWwgRklGQSBXLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Balón oficial Copa del Mundo 2026. Talla 5, termo-soldado, certificado FIFA Quality Pro."},
+{id:4,cat:"Deportes",sub:"Fútbol",name:"Playera Fan México Tri",brand:"Adidas",price:890,old:1200,msi:"",badge:"−26%",tags:["playera","fan","mexico","mundial","selección","verde","fútbol","2026"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMDA2ODQ3Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojQ0UxMTI2Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfh7Lwn4e9PC90ZXh0PjxyZWN0IHg9JzAnIHk9JzMwOCcgd2lkdGg9JzQwMCcgaGVpZ2h0PSc5MicgZmlsbD0ncmdiYSgwLDAsMCwwLjUyKScvPjx0ZXh0IHg9JzIwMCcgeT0nMzU3JyBmb250LXNpemU9JzE5JyBmaWxsPSd3aGl0ZScgdGV4dC1hbmNob3I9J21pZGRsZScgZG9taW5hbnQtYmFzZWxpbmU9J21pZGRsZScgZm9udC1mYW1pbHk9J0FyaWFsLHNhbnMtc2VyaWYnIGZvbnQtd2VpZ2h0PSdib2xkJz5QbGF5ZXJhIEZhbiBNw6l4aWNvIFQuLi48L3RleHQ+PC9zdmc+",desc:"Playera de algodón para aficionado con estampado del Tri y colores patrios. Tallas S-3XL."},
+{id:5,cat:"Deportes",sub:"Fútbol",name:"Gorra Selección Snapback New Era",brand:"New Era",price:580,old:800,msi:"",badge:"−28%",tags:["gorra","selección","mexico","mundial","fútbol","verde","2026","accesorio"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMDA2ODQ3Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMWE0NzJhJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfp6I8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkdvcnJhIFNlbGVjY2nDs24gU25hcC4uLjwvdGV4dD48L3N2Zz4=",desc:"Gorra snapback con escudo bordado Selección Mexicana. Edición especial Mundial 2026."},
+{id:6,cat:"Deportes",sub:"Fútbol",name:"Mochila Selección Mexicana 30L",brand:"Adidas",price:1200,old:1600,msi:"",badge:"−25%",tags:["mochila","selección","mexico","mundial","fútbol","2026","accesorio"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMkU3RDMyJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMUI1RTIwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjpI8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPk1vY2hpbGEgU2VsZWNjacOzbiBNZS4uLjwvdGV4dD48L3N2Zz4=",desc:"Mochila 30L con escudo bordado, compartimento laptop y estuche para balón."},
+{id:7,cat:"Deportes",sub:"Running",name:"Nike Air Zoom Pegasus 41",brand:"Nike",price:2890,old:3800,msi:"6 MSI",badge:"−24%",tags:["tenis","running","nike","pegasus","correr","deporte","gym","zapatos"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTU2NUMwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMEQ0N0ExJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkZ88L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPk5pa2UgQWlyIFpvb20gUGVnYXN1Li4uPC90ZXh0Pjwvc3ZnPg==",desc:"Amortiguación Air Zoom y mesh transpirable. Para corredores de distancia media y larga."},
+{id:8,cat:"Deportes",sub:"Fitness",name:"Leggings Lululemon Align Compresión",brand:"Lululemon",price:1890,old:2500,msi:"6 MSI",badge:"−24%",tags:["leggings","gym","mujer","lululemon","compresión","yoga","fitness","verano"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTkxRTYzJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojOUMyN0IwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfj4vvuI88L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkxlZ2dpbmdzIEx1bHVsZW1vbiBBLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Tela Nulu ultra-suave con compresión media, bolsillo lateral y cintura alta."},
+{id:9,cat:"Deportes",sub:"Fitness",name:"Mancuernas Bowflex Ajustables 2-24kg",brand:"Bowflex",price:6800,old:9200,msi:"12 MSI",badge:"−26%",tags:["mancuernas","gym","pesas","home gym","fitness","entrenamiento"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMzc0NzRGJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMjYzMjM4Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkqo8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPk1hbmN1ZXJuYXMgQm93ZmxleCBBLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Sistema ajustable 2-24kg. Reemplaza 15 pares. Ajuste en segundos."},
+{id:10,cat:"Deportes",sub:"Outdoor",name:"Mochila Hiking North Face 50L",brand:"The North Face",price:3800,old:5200,msi:"6 MSI",badge:"−27%",tags:["mochila","hiking","montaña","camping","aventura","impermeable","outdoor","deporte"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNEUzNDJFJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojM0UyNzIzJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfpb48L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPk1vY2hpbGEgSGlraW5nIE5vcnRoLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"50L con sistema VentBack, cubierta de lluvia integrada y compartimento inferior."},
+{id:11,cat:"Moda Mujer",sub:"Vestidos",name:"Vestido Midi Floral Elegante",brand:"Calvin Klein",price:2890,old:3800,msi:"12 MSI",badge:"−24%",tags:["vestido","mujer","floral","elegante","boda","evento","midi","playa"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTkxRTYzJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojOUMyN0IwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkZc8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlZlc3RpZG8gTWlkaSBGbG9yYWwgLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Vestido midi con estampado floral, corte evasé y tela fluida. Ideal para bodas y eventos de día."},
+{id:12,cat:"Moda Mujer",sub:"Vestidos",name:"Vestido Noche Largo Lentejuelas",brand:"DKNY",price:4500,old:6200,msi:"18 MSI",badge:"−27%",tags:["vestido","mujer","noche","lentejuelas","elegante","cena","gala","fiesta"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNGE0YTRhJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKcqDwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+VmVzdGlkbyBOb2NoZSBMYXJnbyAuLi48L3RleHQ+PC9zdmc+",desc:"Vestido largo con lentejuelas plateadas, escote en V y espalda descubierta."},
+{id:13,cat:"Moda Mujer",sub:"Vestidos",name:"Vestido Playero Boho Manga Larga",brand:"Free People",price:1890,old:2400,msi:"6 MSI",badge:"−21%",tags:["vestido","mujer","playa","casual","boho","verano","vacaciones","beach"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMDA4OTdCJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMDA2OTVDJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjLo8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlZlc3RpZG8gUGxheWVybyBCb2hvLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Vestido boho con bordados florales y manga larga. Perfecto para días de playa y vacaciones."},
+{id:14,cat:"Moda Mujer",sub:"Vestidos",name:"Vestido Cóctel Asimétrico Rosa",brand:"Ted Baker",price:3400,old:4600,msi:"12 MSI",badge:"−26%",tags:["vestido","mujer","cóctel","fiesta","boda","evento","elegante"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTkxRTYzJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojQUQxNDU3Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjLg8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlZlc3RpZG8gQ8OzY3RlbCBBc2ltw6kuLi48L3RleHQ+PC9zdmc+",desc:"Vestido cóctel de falda asimétrica en tela satinada rosa. Para bodas y reuniones formales."},
+{id:15,cat:"Moda Mujer",sub:"Ropa",name:"Conjunto Blazer Pantalón Hugo Boss",brand:"Hugo Boss",price:5200,old:7100,msi:"18 MSI",badge:"−27%",tags:["mujer","blazer","pantalón","oficina","formal","trabajo","ejecutivo","negocios"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNUMyRDkxJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojM0QxQTZFJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkZQ8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkNvbmp1bnRvIEJsYXplciBQYW50Li4uPC90ZXh0Pjwvc3ZnPg==",desc:"Conjunto ejecutivo en tela stretch de doble botonadura. Ideal para reuniones de negocios."},
+{id:16,cat:"Moda Mujer",sub:"Ropa",name:"Bikini Triangl Verano 2026",brand:"Triangl",price:1800,old:2400,msi:"6 MSI",badge:"−25%",tags:["bikini","mujer","playa","verano","traje de baño","vacaciones","beach"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMDI4OEQxJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMDI3N0JEJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkZk8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkJpa2luaSBUcmlhbmdsIFZlcmFuLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Bikini en neopreno con top triangular y brief ajustable. UV50+. Colores de temporada."},
+{id:17,cat:"Moda Mujer",sub:"Accesorios",name:"Bolsa Tote Piel Coach",brand:"Coach",price:6800,old:9200,msi:"18 MSI",badge:"−26%",tags:["bolsa","mujer","piel","tote","trabajo","lujo","regalo","accesorio"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNzk1NTQ4Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNEUzNDJFJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkZw8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkJvbHNhIFRvdGUgUGllbCBDb2FjLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Bolsa tote en piel genuina con organizadores interiores y cierre magnético."},
+{id:18,cat:"Moda Mujer",sub:"Calzado",name:"Stiletto Jimmy Choo 10cm",brand:"Jimmy Choo",price:8900,old:12000,msi:"18 MSI",badge:"−26%",tags:["zapatos","mujer","stiletto","tacón","elegante","fiesta","boda","lujo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMjEyMTIxJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNDI0MjQyJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkaA8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlN0aWxldHRvIEppbW15IENob28gLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Stiletto punta fina 10cm en ante negro. Plantilla acolchada. El zapato que lo cambia todo."},
+{id:19,cat:"Moda Mujer",sub:"Fragancias",name:"Perfume Miss Dior 100ml",brand:"Dior",price:2900,old:3700,msi:"6 MSI",badge:"−22%",tags:["perfume","mujer","dior","fragancia","regalo","floral","lujo","mamá"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRjQ4RkIxJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTkxRTYzJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjLg8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlBlcmZ1bWUgTWlzcyBEaW9yIDEwLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Miss Dior EDP 100ml con notas de rosa de Grasse, muguet y musgo blanco."},
+{id:20,cat:"Moda Mujer",sub:"Fragancias",name:"La Vie Est Belle Lancôme",brand:"Lancôme",price:2200,old:2900,msi:"6 MSI",badge:"−24%",tags:["perfume","mujer","fragancia","regalo","floral","lujo","mamá","lancôme"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRjA2MjkyJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTkxRTYzJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjLc8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkxhIFZpZSBFc3QgQmVsbGUgTGFuLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"EDP 100ml con notas de iris, grosella negra y pralinê. El bestseller de Lancôme."},
+{id:21,cat:"Moda Hombre",sub:"Trajes",name:"Traje Slim Fit Azul Marino",brand:"Hugo Boss",price:8900,old:12000,msi:"18 MSI",badge:"−26%",tags:["hombre","traje","slim fit","azul","formal","boda","negocios","papá","regalo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTU2NUMwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMEQ0N0ExJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkZQ8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlRyYWplIFNsaW0gRml0IEF6dWwgLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Traje slim fit en lana virgen azul marino. Saco y pantalón incluidos. Para bodas y eventos formales."},
+{id:22,cat:"Moda Hombre",sub:"Ropa",name:"Camisa Oxford Ralph Lauren",brand:"Ralph Lauren",price:1490,old:1900,msi:"6 MSI",badge:"−22%",tags:["hombre","camisa","oxford","casual","trabajo","básico","papá"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTk3NkQyJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTU2NUMwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkZU8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkNhbWlzYSBPeGZvcmQgUmFscGggLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Camisa Oxford de algodón pima. Corte regular y cuello clásico. El básico masculino definitivo."},
+{id:23,cat:"Moda Hombre",sub:"Ropa",name:"Chamarra Cuero Coach Hombre",brand:"Coach",price:6800,old:9200,msi:"18 MSI",badge:"−26%",tags:["hombre","chamarra","cuero","casual","lujo","papá","regalo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNEUzNDJFJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojM0UyNzIzJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfp6U8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkNoYW1hcnJhIEN1ZXJvIENvYWNoLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Chamarra de cuero genuino con forro acolchado y cremallera YKK. Estilo atemporal."},
+{id:24,cat:"Moda Hombre",sub:"Fragancias",name:"Perfume Bleu de Chanel EDP",brand:"Chanel",price:3400,old:4200,msi:"6 MSI",badge:"Hot",tags:["hombre","perfume","chanel","fragancia","regalo","papá","lujo","día del padre"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNDI0MjQyJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjqk8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlBlcmZ1bWUgQmxldSBkZSBDaGFuLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"EDP 100ml masculino. Notas aromáticas y amaderadas con cítricos y cedro de atlas."},
+{id:25,cat:"Moda Hombre",sub:"Fragancias",name:"Perfume Armani Code 100ml",brand:"Giorgio Armani",price:2800,old:3500,msi:"6 MSI",badge:"−20%",tags:["hombre","perfume","fragancia","lujo","regalo","papá","armani","día del padre"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMzc0NzRGJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMjYzMjM4Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkrw8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlBlcmZ1bWUgQXJtYW5pIENvZGUgLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"EDP con notas de cuero, cedro y ámbar. 100ml. El regalo perfecto para él."},
+{id:26,cat:"Moda Hombre",sub:"Relojes",name:"Reloj Cronógrafo Tissot",brand:"Tissot",price:7200,old:9500,msi:"18 MSI",badge:"Nuevo",tags:["hombre","reloj","cronógrafo","acero","lujo","regalo","papá","día del padre"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNzk1NTQ4Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNEUzNDJFJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKMmjwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+UmVsb2ogQ3JvbsOzZ3JhZm8gVGlzLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Cronógrafo cuarzo con caja de acero inoxidable y cristal de zafiro. Resistente al agua 100m."},
+{id:27,cat:"Moda Hombre",sub:"Accesorios",name:"Set Grooming Hombre Clinique",brand:"Clinique",price:1800,old:2600,msi:"",badge:"−31%",tags:["regalo","hombre","grooming","skincare","papá","día del padre","afeitado"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMDI3N0JEJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMDE1NzlCJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfqpI8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlNldCBHcm9vbWluZyBIb21icmUgLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Set 4 piezas: exfoliante, hidratante SPF21, bálsamo post-afeitado y limpiador facial."},
+{id:28,cat:"Niños",sub:"Juguetes",name:"LEGO Technic Ferrari 1677 piezas",brand:"LEGO",price:4200,old:5500,msi:"12 MSI",badge:"−24%",tags:["lego","niño","technic","construcción","10 años","regalo","juguete"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRjU3RjE3Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTY1MTAwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfp7E8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkxFR08gVGVjaG5pYyBGZXJyYXJpLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"LEGO Technic Ferrari 1677 piezas con motor funcional y suspensión independiente. +10 años."},
+{id:29,cat:"Niños",sub:"Juguetes",name:"Barbie Fashionista",brand:"Mattel",price:890,old:1200,msi:"",badge:"−26%",tags:["barbie","niña","muñeca","regalo","5 años","6 años","7 años","juguete"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTkxRTYzJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojQzIxODVCJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfqoY8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkJhcmJpZSBGYXNoaW9uaXN0YTwvdGV4dD48L3N2Zz4=",desc:"Barbie Fashionista con 22 articulaciones, ropa y accesorios. Diversa e inclusiva."},
+{id:30,cat:"Niños",sub:"Juguetes",name:"Hot Wheels Pista Mega Loop",brand:"Mattel",price:1500,old:2100,msi:"",badge:"−29%",tags:["hot wheels","niño","pista","carreras","regalo","5 años","6 años","juguete"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRDMyRjJGJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojQjcxQzFDJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfj47vuI88L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkhvdCBXaGVlbHMgUGlzdGEgTWVnLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Pista con doble loop 360°, lanzador y 4 autos incluidos."},
+{id:31,cat:"Niños",sub:"Juguetes",name:"Tablet Educativa Niños 10 pulgadas",brand:"Amazon",price:3800,old:5000,msi:"6 MSI",badge:"−24%",tags:["tablet","niños","educativa","tecnología","regalo","3 años","4 años","5 años"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTU2NUMwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMEQ0N0ExJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfk7E8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlRhYmxldCBFZHVjYXRpdmEgTmnDsS4uLjwvdGV4dD48L3N2Zz4=",desc:"Tablet 10 pulgadas con funda protectora, control parental y +20,000 apps educativos."},
+{id:32,cat:"Bebés",sub:"Accesorios",name:"Carriola Cybex Ultraligera",brand:"Cybex",price:14900,old:19900,msi:"18 MSI",badge:"−25%",tags:["carriola","bebé","paseador","regalo","baby shower"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNERCNkFDJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMDA5Njg4Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkbY8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkNhcnJpb2xhIEN5YmV4IFVsdHJhLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Carriola 6.9kg, tela transpirable, arnés de 5 puntos y capota extensible."},
+{id:33,cat:"Bebés",sub:"Ropa",name:"Set Ropa Bebé Carter 5 piezas",brand:"Carter's",price:890,old:1300,msi:"",badge:"−32%",tags:["bebé","ropa","recién nacido","0 meses","3 meses","regalo","baby shower"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojODBDQkM0Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNERCNkFDJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkZU8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlNldCBSb3BhIEJlYsOpIENhcnRlci4uLjwvdGV4dD48L3N2Zz4=",desc:"5 piezas: 2 bodies, pijama, pantalón y gorro. Algodón 100% suave."},
+{id:34,cat:"Zapatos",sub:"Deportivo",name:"Nike Air Max 270 Mujer",brand:"Nike",price:2890,old:3800,msi:"6 MSI",badge:"−24%",tags:["tenis","mujer","nike","air max","casual","streetwear","zapatos","deporte"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTkxRTYzJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojOUMyN0IwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkZ88L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPk5pa2UgQWlyIE1heCAyNzAgTXVqLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Nike Air Max 270 con la unidad Air más grande. Amortiguación todo el día."},
+{id:35,cat:"Zapatos",sub:"Deportivo",name:"Adidas Ultraboost 23 Hombre",brand:"Adidas",price:3400,old:4500,msi:"12 MSI",badge:"−24%",tags:["tenis","hombre","adidas","ultraboost","running","correr","zapatos","deporte"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMjEyMTIxJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNDI0MjQyJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkZ88L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkFkaWRhcyBVbHRyYWJvb3N0IDIzLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Ultraboost 23 con tecnología BOOST y upper Primeknit+."},
+{id:36,cat:"Zapatos",sub:"Formal",name:"Oxford Cuero Zegna Hombre",brand:"Ermenegildo Zegna",price:8900,old:12000,msi:"18 MSI",badge:"−26%",tags:["zapatos","hombre","oxford","cuero","formal","negocios","lujo","boda"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNEUzNDJFJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojM0UyNzIzJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkZ48L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPk94Zm9yZCBDdWVybyBaZWduYSBILi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Oxford piel de becerro italiana con suela de cuero Goodyear Welt."},
+{id:37,cat:"Belleza",sub:"Maquillaje",name:"Set Maquillaje Charlotte Tilbury",brand:"Charlotte Tilbury",price:3800,old:5100,msi:"12 MSI",badge:"Hot",tags:["maquillaje","set","regalo","mujer","belleza","lujo","mamá"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTkxRTYzJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojQUQxNDU3Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkoQ8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlNldCBNYXF1aWxsYWplIENoYXJsLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"5 piezas: base, corrector, bronzer, labial y máscara de pestañas. El regalo beauty del año."},
+{id:38,cat:"Belleza",sub:"Tecnología",name:"Dyson Airwrap Estilizador",brand:"Dyson",price:12999,old:16000,msi:"18 MSI",badge:"−19%",tags:["cabello","dyson","airwrap","rizos","estilizador","tecnología","regalo","mujer","belleza"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNDI0MjQyJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkoc8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkR5c29uIEFpcndyYXAgRXN0aWxpLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Multifunción con tecnología Coanda. Riza, ondula y alisa sin calor extremo."},
+{id:39,cat:"Belleza",sub:"Fragancias",name:"Chanel N5 EDP 50ml",brand:"Chanel",price:4200,old:5500,msi:"12 MSI",badge:"Hot",tags:["perfume","mujer","chanel","fragancia","lujo","regalo","mamá","belleza"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRjhCQkQwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTkxRTYzJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjLg8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkNoYW5lbCBONSBFRFAgNTBtbDwvdGV4dD48L3N2Zz4=",desc:"El perfume más icónico del mundo. Notas de aldehídos, rosa de Grasse y sándalo."},
+{id:40,cat:"Belleza",sub:"Skincare",name:"Crema Antienvejecimiento La Mer",brand:"La Mer",price:4800,old:6200,msi:"12 MSI",badge:"−23%",tags:["crema","skincare","anti-age","lujo","cuidado","mujer","regalo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTU2NUMwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMEQ0N0ExJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKcqDwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+Q3JlbWEgQW50aWVudmVqZWNpbWkuLi48L3RleHQ+PC9zdmc+",desc:"Crema concentrada con complejo Miracle Broth. Para piel madura y sensible."},
+{id:41,cat:"Belleza",sub:"Cuidado",name:"Set Spa Casa L'Occitane",brand:"L'Occitane",price:1800,old:2500,msi:"6 MSI",badge:"−28%",tags:["spa","regalo","aromaterapia","relajación","mujer","mamá","baño"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojN0IxRkEyJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNkExQjlBJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfm4E8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlNldCBTcGEgQ2FzYSBMJ09jY2l0Li4uPC90ZXh0Pjwvc3ZnPg==",desc:"6 piezas: aceite de baño, scrub, crema corporal, jabón, vela y sales. Aroma lavanda."},
+{id:42,cat:"Joyería",sub:"Relojes",name:"Apple Watch Series 10 GPS",brand:"Apple",price:9499,old:11499,msi:"12 MSI",badge:"Nuevo",tags:["smartwatch","apple watch","salud","fitness","deportes","regalo","tecnología"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNDI0MjQyJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKMmjwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+QXBwbGUgV2F0Y2ggU2VyaWVzIDEuLi48L3RleHQ+PC9zdmc+",desc:"Apple Watch S10 pantalla más grande, detección de apnea del sueño y ECG."},
+{id:43,cat:"Joyería",sub:"Relojes",name:"Rolex Oyster Perpetual 36mm",brand:"Rolex",price:195000,msi:"18 MSI",badge:"Lujo",tags:["reloj","rolex","mujer","lujo","inversión","joyería","aniversario"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRjlBODI1Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRjU3RjE3Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKMmjwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+Um9sZXggT3lzdGVyIFBlcnBldHUuLi48L3RleHQ+PC9zdmc+",desc:"Rolex OP 36mm Oystersteel con dial turquesa. Movimiento automático Calibre 3230."},
+{id:44,cat:"Joyería",sub:"Joyería",name:"Collar Oro 18k Diamantes Tiffany",brand:"Tiffany & Co.",price:28000,old:35000,msi:"18 MSI",badge:"−20%",tags:["collar","oro","diamantes","joyería","lujo","regalo","mujer","aniversario","boda"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRjlBODI1Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRjU3RjE3Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkps8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkNvbGxhciBPcm8gMThrIERpYW1hLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Collar en oro amarillo 18k con pendant de diamantes 0.25ct certificados GIA."},
+{id:45,cat:"Joyería",sub:"Joyería",name:"Anillo Compromiso Platino Cartier",brand:"Cartier",price:45000,old:55000,msi:"18 MSI",badge:"−18%",tags:["anillo","compromiso","platino","diamante","boda","joyería","lujo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojQkRCREJEJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojOUU5RTlFJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfko08L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkFuaWxsbyBDb21wcm9taXNvIFBsLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Solitario en platino con diamante central 0.5ct VS1/F. Grabado interior personalizable."},
+{id:46,cat:"Joyería",sub:"Joyería",name:"Pulsera Pandora Charms Plata 925",brand:"Pandora",price:2800,old:3800,msi:"6 MSI",badge:"−26%",tags:["pulsera","pandora","plata","charms","regalo","mujer","cumpleaños","mamá"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojQkRCREJEJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojOUU5RTlFJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKcqDwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+UHVsc2VyYSBQYW5kb3JhIENoYXIuLi48L3RleHQ+PC9zdmc+",desc:"Pulsera Moments plata 925 con 3 charms a elección. El regalo personalizable."},
+{id:47,cat:"Electrónica",sub:"Celulares",name:"iPhone 16 Pro Max 256GB",brand:"Apple",price:32999,old:37000,msi:"18 MSI",badge:"Hot",tags:["celular","iphone","apple","smartphone","tecnología","foto","nuevo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNDI0MjQyJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfk7E8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPmlQaG9uZSAxNiBQcm8gTWF4IDI1Li4uPC90ZXh0Pjwvc3ZnPg==",desc:"iPhone 16 Pro Max con chip A18 Pro, cámara de 48MP, zoom óptico 5x y 29h de batería."},
+{id:48,cat:"Electrónica",sub:"Celulares",name:"Samsung Galaxy S25 Ultra",brand:"Samsung",price:28999,old:34000,msi:"18 MSI",badge:"−15%",tags:["celular","samsung","android","smartphone","cámara","nuevo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTU2NUMwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMEQ0N0ExJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfk7E8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlNhbXN1bmcgR2FsYXh5IFMyNSBVLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Galaxy S25 Ultra con S Pen, cámara 200MP y pantalla Dynamic AMOLED 2X de 6.8 pulgadas."},
+{id:49,cat:"Electrónica",sub:"Computadoras",name:"MacBook Air M3 15 pulgadas",brand:"Apple",price:29999,old:34999,msi:"18 MSI",badge:"−14%",tags:["laptop","macbook","apple","computadora","trabajo","estudiante"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNDI0MjQyJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMjEyMTIxJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkrs8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPk1hY0Jvb2sgQWlyIE0zIDE1IHB1Li4uPC90ZXh0Pjwvc3ZnPg==",desc:"MacBook Air M3, pantalla Liquid Retina 15.3 pulgadas, 16GB RAM, 256GB SSD, 18h batería."},
+{id:50,cat:"Electrónica",sub:"Audio",name:"Sony WH-1000XM5 Audífonos",brand:"Sony",price:8499,old:11000,msi:"12 MSI",badge:"−23%",tags:["audífonos","sony","bluetooth","cancelación ruido","música","regalo","viaje"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNDI0MjQyJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjqc8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlNvbnkgV0gtMTAwMFhNNSBBdWTDrS4uLjwvdGV4dD48L3N2Zz4=",desc:"Cancelación de ruido líder en la industria, 30h de batería y LDAC para audio de alta resolución."},
+{id:51,cat:"Electrónica",sub:"Gaming",name:"PlayStation 5 Slim + Juego",brand:"Sony",price:12999,old:15000,msi:"18 MSI",badge:"Hot",tags:["consola","ps5","videojuegos","gaming","regalo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTU2NUMwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMEQ0N0ExJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjq48L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlBsYXlTdGF0aW9uIDUgU2xpbSArLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"PS5 Slim digital + juego a elección. 1TB SSD, DualSense y servicios PlayStation."},
+{id:52,cat:"Electrónica",sub:"TV",name:"Smart TV OLED LG 65 pulgadas",brand:"LG",price:34999,old:42000,msi:"18 MSI",badge:"−17%",tags:["televisión","smart tv","OLED","LG","4K","sala","hogar"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMjEyMTIxJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNDI0MjQyJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfk7o8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlNtYXJ0IFRWIE9MRUQgTEcgNjUgLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"OLED 65 pulgadas con procesador α9 Gen7, webOS 24, Dolby Vision y Dolby Atmos."},
+{id:53,cat:"Electrónica",sub:"Audio",name:"JBL Xtreme 4 Bocina Portátil",brand:"JBL",price:5299,old:6999,msi:"12 MSI",badge:"−24%",tags:["bocina","bluetooth","JBL","música","outdoor","impermeable","regalo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTY1MTAwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojQkYzNjBDJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCflIo8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkpCTCBYdHJlbWUgNCBCb2NpbmEgLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Bocina portátil IP67, 24h de batería, PowerBank integrado y sonido omnidireccional."},
+{id:54,cat:"Electrónica",sub:"Drones",name:"DJI Mini 4 Pro 4K",brand:"DJI",price:18999,old:22999,msi:"18 MSI",badge:"Nuevo",tags:["drone","DJI","fotografía","video","aéreo","regalo","tecnología"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMzc0NzRGJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMjYzMjM4Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfmoE8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkRKSSBNaW5pIDQgUHJvIDRLPC90ZXh0Pjwvc3ZnPg==",desc:"Drone 4K 60fps, 34 min de vuelo y detección de obstáculos en 4 direcciones."},
+{id:55,cat:"Electrónica",sub:"Tablets",name:"iPad Pro 12.9 M4 WiFi",brand:"Apple",price:22999,old:26999,msi:"18 MSI",badge:"Nuevo",tags:["tablet","ipad","apple","trabajo","diseño","creativo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNDI0MjQyJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfk7E8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPmlQYWQgUHJvIDEyLjkgTTQgV2lGLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"iPad Pro M4, pantalla Liquid Retina XDR, compatible con Apple Pencil Pro y Magic Keyboard."},
+{id:56,cat:"Hogar",sub:"Sala",name:"Sofá Seccional 3 Piezas Bouclé Gris",brand:"Restoration Hardware",price:28900,old:38000,msi:"18 MSI",badge:"−24%",tags:["sofá","sala","hogar","gris","seccional","mueble","decoración"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNzk1NTQ4Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNEUzNDJFJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfm4vvuI88L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlNvZsOhIFNlY2Npb25hbCAzIFBpZS4uLjwvdGV4dD48L3N2Zz4=",desc:"Sofá seccional en tela bouclé gris claro. 3 módulos configurables con chaise long."},
+{id:57,cat:"Hogar",sub:"Cocina",name:"Cafetera De'Longhi Espresso Auto",brand:"De'Longhi",price:8900,old:12000,msi:"18 MSI",badge:"−26%",tags:["cafetera","espresso","automática","cocina","café","regalo","papá"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNEUzNDJFJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojM0UyNzIzJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKYlTwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+Q2FmZXRlcmEgRGUnTG9uZ2hpIEUuLi48L3RleHQ+PC9zdmc+",desc:"Superautomática con molinillo integrado, pantalla táctil y 15 recetas programables."},
+{id:58,cat:"Hogar",sub:"Cocina",name:"Cafetera Nespresso Vertuo Next",brand:"Nespresso",price:2800,old:3900,msi:"6 MSI",badge:"−28%",tags:["cafetera","nespresso","cápsulas","café","cocina","regalo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRDMyRjJGJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojQjcxQzFDJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKYlTwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+Q2FmZXRlcmEgTmVzcHJlc3NvIFYuLi48L3RleHQ+PC9zdmc+",desc:"Cafetera Vertuo con tecnología Centrifusion, 5 tamaños de taza y conectividad Bluetooth."},
+{id:59,cat:"Hogar",sub:"Tecnología",name:"Robot Aspirador Roomba j9+",brand:"iRobot",price:14999,old:19999,msi:"18 MSI",badge:"−25%",tags:["robot","aspiradora","tecnología","hogar","smart home","limpieza"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTU2NUMwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMEQ0N0ExJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfpJY8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPlJvYm90IEFzcGlyYWRvciBSb29tLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Vaciado automático, mapeo inteligente y Imprint Smart Mapping. Compatible con Alexa y Google."},
+{id:60,cat:"Hogar",sub:"Cocina",name:"Freidora de Aire Philips 7L XL",brand:"Philips",price:3800,old:5200,msi:"6 MSI",badge:"−27%",tags:["freidora","aire","philips","cocina","sano","electrodoméstico"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRTY1MTAwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojQkYzNjBDJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjZ88L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkZyZWlkb3JhIGRlIEFpcmUgUGhpLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Air Fryer 7L con pantalla táctil, 7 programas preset y función rotisserie. 90% menos grasa."},
+{id:61,cat:"Hogar",sub:"Dormitorio",name:"Colchón Memory Foam 26cm King",brand:"Serta",price:14900,old:19900,msi:"18 MSI",badge:"−25%",tags:["colchón","king","dormitorio","memory foam","descanso","hogar"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTU2NUMwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMEQ0N0ExJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfm4/vuI88L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkNvbGNow7NuIE1lbW9yeSBGb2FtIC4uLjwvdGV4dD48L3N2Zz4=",desc:"Memory foam viscoelástico de 26cm con tecnología gel para temperatura ideal y soporte lumbar."},
+{id:62,cat:"Hogar",sub:"Decoración",name:"Lámpara Pie Nórdica LED HAY",brand:"HAY",price:2400,old:3200,msi:"6 MSI",badge:"−25%",tags:["lámpara","sala","hogar","decoración","nórdica","luz","diseño"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRjlBODI1Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojRjU3RjE3Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfkqE8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkzDoW1wYXJhIFBpZSBOw7NyZGljYSAuLi48L3RleHQ+PC9zdmc+",desc:"Lámpara de pie con pantalla articulable en tela crema y base de metal negro. LED incluido."},
+{id:63,cat:"Hogar",sub:"Tecnología",name:"Aspiradora Dyson V15 Detect",brand:"Dyson",price:14999,old:19999,msi:"18 MSI",badge:"−25%",tags:["aspiradora","dyson","inalámbrica","limpieza","hogar","tecnología"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojN0IxRkEyJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNkExQjlBJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjIA8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkFzcGlyYWRvcmEgRHlzb24gVjE1Li4uPC90ZXh0Pjwvc3ZnPg==",desc:"Detección laser de polvo, pantalla LCD y 60 min de autonomía. El mejor aspirador inalámbrico."},
+{id:64,cat:"Línea Blanca",sub:"Refrigeración",name:"Refrigerador Samsung 22 pies French Door",brand:"Samsung",price:28999,old:38000,msi:"18 MSI",badge:"−24%",tags:["refrigerador","samsung","french door","hogar","cocina","electrodoméstico","línea blanca"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNTQ2RTdBJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMzc0NzRGJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKdhO+4jzwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+UmVmcmlnZXJhZG9yIFNhbXN1bmcuLi48L3RleHQ+PC9zdmc+",desc:"French Door 22 pies con pantalla LCD, dispensador de agua y Family Hub."},
+{id:65,cat:"Línea Blanca",sub:"Lavado",name:"Lavadora LG 22kg ThinQ Smart",brand:"LG",price:12999,old:17000,msi:"18 MSI",badge:"−24%",tags:["lavadora","LG","smart","hogar","electrodoméstico","línea blanca"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTU2NUMwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMEQ0N0ExJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjIo8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkxhdmFkb3JhIExHIDIya2cgVGhpLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Lavadora 22kg con inteligencia artificial ThinQ, TurboWash360 y steam care."},
+{id:66,cat:"Muebles",sub:"Dormitorio",name:"Cama King Size Cabecera Tapizada",brand:"Tempur-Pedic",price:22000,old:28500,msi:"18 MSI",badge:"−23%",tags:["cama","dormitorio","king size","hogar","mueble","tapiz","terciopelo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNEUzNDJFJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojM0UyNzIzJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfm4/vuI88L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkNhbWEgS2luZyBTaXplIENhYmVjLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Base King Size con cabecera tapizada en terciopelo azul marino y marco de madera sólida."},
+{id:67,cat:"Muebles",sub:"Comedor",name:"Mesa Comedor Madera Mango 6 Personas",brand:"West Elm",price:18500,old:24000,msi:"18 MSI",badge:"−23%",tags:["mesa","comedor","madera","hogar","sala","mueble","decoración"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNUQ0MDM3Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNEUzNDJFJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfqrU8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPk1lc2EgQ29tZWRvciBNYWRlcmEgLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Mesa en madera de mango macizo con acabado natural. 180x90cm, para 6 personas."},
+{id:68,cat:"Viajes",sub:"Equipaje",name:"Maleta Cabina Samsonite 55cm",brand:"Samsonite",price:3800,old:5200,msi:"12 MSI",badge:"−27%",tags:["maleta","cabina","viaje","trolley","avión","vacaciones"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMTU2NUMwJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMEQ0N0ExJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfp7M8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPk1hbGV0YSBDYWJpbmEgU2Ftc29uLi4uPC90ZXh0Pjwvc3ZnPg==",desc:"Policarbonato con 4 ruedas 360°, candado TSA y expansión de 15%."},
+{id:69,cat:"Viajes",sub:"Accesorios",name:"Audífonos Bose QuietComfort 45",brand:"Bose",price:7200,old:9500,msi:"12 MSI",badge:"−24%",tags:["audífonos","bose","cancelación de ruido","viaje","avión","música","regalo"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojMjEyMTIxJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNDI0MjQyJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPvCfjqc8L3RleHQ+PHJlY3QgeD0nMCcgeT0nMzA4JyB3aWR0aD0nNDAwJyBoZWlnaHQ9JzkyJyBmaWxsPSdyZ2JhKDAsMCwwLDAuNTIpJy8+PHRleHQgeD0nMjAwJyB5PSczNTcnIGZvbnQtc2l6ZT0nMTknIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnPkF1ZMOtZm9ub3MgQm9zZSBRdWlldC4uLjwvdGV4dD48L3N2Zz4=",desc:"24h de batería, cancelación adaptativa y modo Aware. El compañero ideal en vuelos largos."},
+{id:70,cat:"Viajes",sub:"Accesorios",name:"Porta-Pasaporte Cuero RFID Tumi",brand:"Tumi",price:1200,old:1700,msi:"",badge:"−29%",tags:["pasaporte","viaje","cuero","rfid","organización","regalo","accesorio"],img:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNzk1NTQ4Jy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjojNEUzNDJFJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzQwMCcgaGVpZ2h0PSc0MDAnIGZpbGw9J3VybCgjZyknLz48Y2lyY2xlIGN4PScyMDAnIGN5PScxNjAnIHI9Jzg4JyBmaWxsPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTMpJy8+PHRleHQgeD0nMjAwJyB5PScxNzgnIGZvbnQtc2l6ZT0nODgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnPuKciO+4jzwvdGV4dD48cmVjdCB4PScwJyB5PSczMDgnIHdpZHRoPSc0MDAnIGhlaWdodD0nOTInIGZpbGw9J3JnYmEoMCwwLDAsMC41MiknLz48dGV4dCB4PScyMDAnIHk9JzM1NycgZm9udC1zaXplPScxOScgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXdlaWdodD0nYm9sZCc+UG9ydGEtUGFzYXBvcnRlIEN1ZXIuLi48L3RleHQ+PC9zdmc+",desc:"Piel genuina con bloqueo RFID, 8 slots para tarjetas y bolsillo para billetes."},
+];
+
+const EXCATS=[
+  {l:"Mujer",e:"👗",c:"#E91E63,#9C27B0",q:"vestido mujer moda elegante boda"},
+  {l:"Hombre",e:"👔",c:"#1565C0,#0D47A1",q:"ropa hombre formal casual perfume papá"},
+  {l:"Niños y niñas",e:"🧒",c:"#FF6F00,#E65100",q:"juguete niño niña regalo lego"},
+  {l:"Bebés 0-4 años",e:"👶",c:"#4DB6AC,#009688",q:"bebé ropa carriola baby shower"},
+  {l:"Zapatos",e:"👟",c:"#6D4C41,#4E342E",q:"zapatos tenis calzado mujer hombre"},
+  {l:"Belleza",e:"💄",c:"#E91E63,#C2185B",q:"perfume maquillaje skincare belleza mamá"},
+  {l:"Relojes y Joyería",e:"💍",c:"#F9A825,#F57F17",q:"reloj joyería anillo collar lujo"},
+  {l:"Deportes",e:"⚽",c:"#2E7D32,#1B5E20",q:"deporte gym running fitness fútbol mundial"},
+  {l:"Electrónica",e:"📱",c:"#1565C0,#283593",q:"celular laptop tecnología electrónica iphone"},
+  {l:"Hogar",e:"🛋️",c:"#5D4037,#4E342E",q:"hogar decoración sala dormitorio cocina"},
+  {l:"Línea Blanca",e:"🥶",c:"#546E7A,#37474F",q:"refrigerador lavadora horno electrodoméstico"},
+  {l:"Muebles",e:"🪑",c:"#795548,#5D4037",q:"muebles cama sofá mesa comedor"},
+  {l:"Viajes",e:"✈️",c:"#1565C0,#1976D2",q:"viaje maleta mochila vacaciones avión"},
+  {l:"Lentes",e:"🕶️",c:"#4527A0,#311B92",q:"lentes gafas sol graduados"},
+];
+
+const SEM={
+  "mundial":"jersey selección fútbol deporte verde mexico 2026 orgullo balón",
+  "world cup":"jersey selección fútbol deporte mexico 2026 balón",
+  "selección":"jersey fútbol mexico verde adidas deporte 2026 balón",
+  "fútbol":"jersey balón deporte selección adidas nike botines mexico",
+  "boda":"vestido elegante formal evento fiesta cóctel noche saco traje",
+  "wedding":"vestido elegante formal evento fiesta",
+  "playa":"verano vacaciones casual bikini beach boho traje baño vestido",
+  "beach":"verano vacaciones casual bikini playa boho vestido",
+  "verano":"playa vacaciones casual ligero bikini traje baño moda",
+  "vacaciones":"viaje playa verano maleta casual mochila",
+  "regalo":"lujo premium especial celebración perfume reloj",
+  "papá":"hombre reloj perfume traje chamarra regalo día del padre grooming",
+  "papa":"hombre reloj perfume traje chamarra regalo día del padre",
+  "padre":"hombre reloj perfume traje chamarra regalo papá grooming",
+  "día del padre":"hombre reloj perfume traje chamarra regalo grooming",
+  "mamá":"mujer perfume spa set belleza regalo fragancia",
+  "mama":"mujer perfume spa set belleza regalo fragancia",
+  "madre":"mujer perfume spa set belleza flores regalo",
+  "baby shower":"bebé carriola ropa recién nacido regalo",
+  "niño":"juguete educativo lego regalo infantil hot wheels",
+  "niña":"barbie muñeca juguete rosa regalo infantil",
+  "bebé":"carriola ropa recién nacido baby shower regalo",
+  "gym":"fitness deportes entrenamiento compresión leggings mancuernas",
+  "fitness":"gym deporte entrenamiento running yoga mancuernas",
+  "trabajo":"oficina formal negocios ejecutivo camisa traje blazer",
+  "oficina":"trabajo formal negocios ejecutivo camisa traje",
+  "lujo":"premium exclusivo diseñador joyería reloj bolsa piel rolex",
+  "elegante":"formal evento fiesta vestido traje noche boda",
+  "noche":"elegante cena gala lentejuelas fiesta",
+  "cafetera":"café espresso cocina electrodoméstico nespresso delonghi",
+  "café":"cafetera espresso cocina nespresso delonghi",
+  "cafe":"cafetera espresso cocina",
+  "celular":"smartphone iphone samsung android tecnología",
+  "iphone":"apple celular smartphone ios tecnología",
+  "laptop":"computadora macbook apple trabajo estudiante",
+  "sala":"sofá mueble hogar decoración comedor lámpara",
+  "cocina":"electrodoméstico horno licuadora cafetera freidora",
+  "perfume":"fragancia aroma belleza regalo floral mujer hombre",
+  "running":"correr tenis deportes zapatos marathon nike",
+  "yoga":"mat bienestar wellness mujer fitness leggings",
+  "viaje":"maleta mochila vacaciones avión pasaporte audífonos",
+  "aniversario":"joyería reloj collar anillo regalo boda",
+  "compromiso":"anillo solitario boda joyería diamante platino",
+  "cumpleaños":"regalo lujo especial celebración",
+  "hombre":"masculino camisa traje reloj perfume chamarra",
+  "mujer":"femenino vestido bolsa tacón perfume maquillaje",
+};
+
+let LR=[],LQ="",FAV=new Set(),CARTN=0,CCF="all",LANG="es",SLI=0,ST,CP=null;
+
+function sem(q){
+  const ql=q.toLowerCase();
+  const t=new Set(ql.split(/\s+/).map(w=>w.replace(/[^\wáéíóúüñ]/g,"")));
+  Object.keys(SEM).forEach(k=>{if(ql.includes(k))SEM[k].split(" ").forEach(x=>t.add(x));});
+  return [...t].filter(x=>x&&x.length>1);
+}
+
+function score(p,terms,q){
+  let s=0;
+  const f=[p.name.toLowerCase(),p.brand.toLowerCase(),p.cat.toLowerCase(),(p.sub||"").toLowerCase(),p.desc.toLowerCase(),...(p.tags||[])].join(" ");
+  terms.forEach(t=>{
+    if(!t||t.length<2)return;
+    const cnt=(f.match(new RegExp(t,"gi"))||[]).length;
+    if(!cnt)return;
+    const w=p.name.toLowerCase().includes(t)?14:p.tags&&p.tags.some(x=>x.includes(t)||t.includes(x))?11:5;
+    s+=cnt*w;
+    if(p.cat.toLowerCase().includes(t))s+=15;
+    if(p.brand.toLowerCase().includes(t))s+=18;
+    if(p.sub&&p.sub.toLowerCase().includes(t))s+=12;
+  });
+  if(f.includes(q.toLowerCase()))s+=40;
+  return Math.min(99,Math.round(s*1.1));
+}
+
+function reason(p,q){
+  const ql=q.toLowerCase();
+  if(ql.includes("mundial")||ql.includes("world cup")||ql.includes("selección")||ql.includes("fútbol"))return"⚽ Colección oficial Mundial 2026";
+  if(ql.includes("boda")||ql.includes("wedding"))return"💒 Perfecto para bodas y eventos";
+  if(ql.includes("playa")||ql.includes("beach")||ql.includes("verano"))return"☀️ Ideal para verano y playa";
+  if(ql.includes("papá")||ql.includes("padre")||ql.includes("día del padre"))return"👔 El regalo perfecto para papá";
+  if(ql.includes("mamá")||ql.includes("madre"))return"🌸 Especial para mamá";
+  if(ql.includes("baby shower")||ql.includes("bebé"))return"👶 Perfecto para el bebé";
+  if(ql.includes("regalo")||ql.includes("gift"))return"🎁 Excelente opción de regalo";
+  if(ql.includes("gym")||ql.includes("fitness"))return"💪 Optimizado para entrenar";
+  if(ql.includes("trabajo")||ql.includes("oficina"))return"💼 Perfecto para el trabajo";
+  if(ql.includes("niño")||ql.includes("niña"))return"🧒 Diversión garantizada";
+  return"✦ Relevante para tu búsqueda";
+}
+
+function doSearch(q){
+  const v=q!==undefined?q:document.getElementById("si").value.trim();
+  if(!v)return;
+  document.getElementById("si").value=v;
+  LQ=v;
+  navTo("Search");
+  const ld=document.getElementById("ld");
+  const grid=document.getElementById("grid");
+  const aib=document.getElementById("aib");
+  const emp=document.getElementById("emp");
+  ld.classList.add("on");
+  grid.innerHTML="";
+  grid.style.display="none";
+  aib.classList.add("hid");
+  emp.classList.remove("on");
+  setTimeout(()=>{
+    const terms=sem(v);
+    const sc=P.map(p=>({p,s:score(p,terms,v)})).filter(x=>x.s>5).sort((a,b)=>b.s-a.s);
+    LR=sc.map(x=>({...x.p,_s:x.s,_r:reason(x.p,v)}));
+    CCF="all";
+    ld.classList.remove("on");
+    grid.style.display="grid";
+    buildCF(LR);
+    renderR(LR,v);
+    if(LR.length){
+      const cats=[...new Set(LR.slice(0,12).map(p=>p.cat))];
+      document.getElementById("ait").innerHTML="<strong>Búsqueda semántica:</strong> Entendí \"<em>"+v+"</em>\" — <strong>"+LR.length+" productos relevantes</strong> en "+cats.length+" categorías. Top: <strong>"+LR[0].name+"</strong>.";
+      aib.classList.remove("hid");
+    }
+  },600);
+}
+
+function buildCF(prods){
+  const cats=["all",...new Set(prods.map(p=>p.cat))];
+  document.getElementById("cfbar").innerHTML=cats.map(c=>"<button class=\"cf"+(c==="all"?" on":"")+"\" onclick=\"filterCat('"+c+"',this)\">"+( c==="all"?"Todos":c)+"</button>").join("");
+}
+
+function filterCat(cat,el){
+  CCF=cat;
+  document.querySelectorAll(".cf").forEach(c=>c.classList.remove("on"));
+  el.classList.add("on");
+  renderR(cat==="all"?LR:LR.filter(p=>p.cat===cat),LQ);
+}
+
+function renderR(prods,q){
+  const grid=document.getElementById("grid");
+  const emp=document.getElementById("emp");
+  document.getElementById("rc").innerHTML="<strong>"+prods.length+"</strong> "+(LANG==="es"?"resultados":"results");
+  if(!prods.length){grid.innerHTML="";emp.classList.add("on");return;}
+  emp.classList.remove("on");
+  grid.innerHTML=prods.map(function(p,i){
+    const sm=q&&q!=="visual"&&p._s>20;
+    const bc=p.badge==="Nuevo"?"nw":p.badge==="Hot"?"ht":p.badge==="Lujo"?"lx":"";
+    const delay=Math.min(i*0.04,0.4);
+    return "<div class=\"card\" onclick=\"openM("+p.id+")\" style=\"animation-delay:"+delay+"s\">"+
+      "<div class=\"cw\">"+
+      "<img class=\"ci2\" src=\""+p.img+"\" alt=\""+p.name+"\" loading=\"lazy\" onerror=\"this.src=''\">"+
+      (p.badge?"<div class=\"cbg "+bc+"\">"+p.badge+"</div>":"")+
+      (sm?"<div class=\"mp\">"+p._s+"%</div>":"")+
+      "<button class=\"fvb\" id=\"fv"+p.id+"\" onclick=\"toggleFav(event,"+p.id+")\">"+( FAV.has(p.id)?"❤️":"🤍")+"</button>"+
+      "</div>"+
+      "<div class=\"cb\">"+
+      "<div class=\"cca\">"+p.cat+(p.sub?" · "+p.sub:"")+"</div>"+
+      "<div class=\"cn\">"+p.name+"</div>"+
+      "<div class=\"cbr\">"+p.brand+"</div>"+
+      "<div class=\"cpr\">$"+p.price.toLocaleString("es-MX")+"</div>"+
+      (p.old?"<div class=\"col\">$"+p.old.toLocaleString("es-MX")+"</div>":"")+
+      (p.msi?"<div class=\"cms\">✓ "+p.msi+" con Tarjeta Liverpool</div>":"")+
+      (sm&&p._r?"<div class=\"crs\">"+p._r+"</div>":"")+
+      "</div></div>";
+  }).join("");
+}
+
+function openM(id){
+  var p=null;
+  for(var i=0;i<P.length;i++){if(P[i].id===id){p=P[i];break;}}
+  if(!p)return;
+  CP=p;
+  // Find in LR for reason
+  var lr=null;
+  for(var j=0;j<LR.length;j++){if(LR[j].id===id){lr=LR[j];break;}}
+  document.getElementById("mi").src=p.img;
+  document.getElementById("mcat").textContent=p.cat+(p.sub?" · "+p.sub:"");
+  document.getElementById("mn").textContent=p.name;
+  document.getElementById("mbr").textContent=p.brand;
+  document.getElementById("mpc").textContent="$"+p.price.toLocaleString("es-MX");
+  document.getElementById("mol").textContent=p.old?"$"+p.old.toLocaleString("es-MX"):"";
+  document.getElementById("mdc").textContent=p.old?"−"+Math.round((1-p.price/p.old)*100)+"%":"";
+  document.getElementById("mms").textContent=p.msi?"✓ "+p.msi+" con Tarjeta Liverpool":"";
+  document.getElementById("mds").textContent=p.desc;
+  var tags=(p.tags||[]).slice(0,6).map(function(t){return"<span class=\"mtg\">"+t+"</span>";}).join("");
+  document.getElementById("mts").innerHTML=tags;
+  var wy=document.getElementById("mwy");
+  if(lr&&lr._r&&LQ){
+    wy.innerHTML="<strong>¿Por qué te lo recomendamos?</strong> "+lr._r;
+    wy.classList.add("on");
+  } else {
+    wy.classList.remove("on");
+  }
+  document.getElementById("mo").classList.add("on");
+  document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+  document.getElementById("mo").classList.remove("on");
+  document.body.style.overflow="";
+  CP=null;
+}
+
+function addToCart(){
+  CARTN++;
+  document.getElementById("cc2").textContent=CARTN;
+  var b=document.querySelector(".abt");
+  b.textContent="✓ ¡Agregado al carrito!";
+  setTimeout(function(){b.textContent="🛍 Agregar al carrito";},2000);
+}
+
+function toggleFav(e,id){
+  e.stopPropagation();
+  if(FAV.has(id))FAV.delete(id);else FAV.add(id);
+  var el=document.getElementById("fv"+id);
+  if(el)el.textContent=FAV.has(id)?"❤️":"🤍";
+  document.getElementById("fc").textContent=FAV.size;
+}
+
+function showFavs(){
+  if(!FAV.size){alert("Aún no tienes favoritos. ¡Agrega productos tocando el corazón!");return;}
+  var fps=P.filter(function(p){return FAV.has(p.id);});
+  LR=fps.map(function(p){return Object.assign({},p,{_s:99,_r:"❤️ En tu lista de favoritos"});});
+  LQ="";
+  navTo("Search");
+  buildCF(fps);
+  renderR(fps,"");
+}
+
+function goCart(){alert("Tienes "+CARTN+" producto(s) en tu carrito.");}
+
+function switchTab(t){
+  document.getElementById("t1").classList.toggle("active",t==="text");
+  document.getElementById("t2").classList.toggle("active",t==="visual");
+  document.getElementById("tb").style.display=t==="text"?"block":"none";
+  var vb=document.getElementById("vb");
+  if(t==="visual")vb.classList.add("on");else vb.classList.remove("on");
+}
+
+function handleFile(inp){
+  var f=inp.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(e){processV(e.target.result);};
+  r.readAsDataURL(f);
+}
+
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById("ua").classList.remove("dg");
+  var f=e.dataTransfer.files[0];
+  if(f&&f.type.startsWith("image/")){
+    var r=new FileReader();
+    r.onload=function(ev){processV(ev.target.result);};
+    r.readAsDataURL(f);
+  }
+}
+
+function processV(data){
+  document.getElementById("uc").innerHTML="<img src=\""+data+"\" class=\"pvi\"><div style=\"font-size:12px;margin-top:4px\">Analizando imagen...</div>";
+  navTo("Search");
+  var ld=document.getElementById("ld");
+  var grid=document.getElementById("grid");
+  ld.classList.add("on");
+  grid.style.display="none";
+  document.getElementById("aib").classList.add("hid");
+  setTimeout(function(){
+    var cats=["Moda Mujer","Moda Hombre","Zapatos","Belleza","Joyería"];
+    var vis=P.filter(function(p){return cats.includes(p.cat);}).slice(0,24).map(function(p){
+      return Object.assign({},p,{_s:Math.floor(60+Math.random()*38),_r:"📷 Coincidencia visual detectada"});
+    });
+    ld.classList.remove("on");
+    grid.style.display="grid";
+    LR=vis;LQ="visual";
+    buildCF(vis);
+    renderR(vis,"visual");
+    document.getElementById("ait").innerHTML="<strong>Búsqueda visual activa:</strong> Analicé tu imagen — <strong>"+vis.length+" productos</strong> con coincidencia de estilo y color.";
+    document.getElementById("aib").classList.remove("hid");
+  },1000);
+}
+
+function navTo(s){
+  document.querySelectorAll(".scr").forEach(function(x){x.classList.remove("on");});
+  document.querySelectorAll(".ni").forEach(function(x){x.classList.remove("on");});
+  var scr=document.getElementById("scr"+s);
+  var nav=document.getElementById("nav"+s);
+  if(scr)scr.classList.add("on");
+  if(nav)nav.classList.add("on");
+  if(s==="Explore")buildEx();
+}
+
+function buildEx(){
+  var g=document.getElementById("egrid");
+  if(g.innerHTML.trim())return;
+  g.innerHTML=EXCATS.map(function(c){
+    var cols=c.c.split(",");
+    return "<div class=\"ec\" onclick=\"doSearch('"+c.q+"')\"><div style=\"background:linear-gradient(135deg,"+cols[0]+","+cols[1]+")\">"+c.e+"</div><div class=\"ecl\">"+c.l+"</div></div>";
+  }).join("");
+}
+
+function goslide(n){
+  document.querySelectorAll(".hs").forEach(function(s,i){if(i===n)s.classList.add("on");else s.classList.remove("on");});
+  document.querySelectorAll(".hd").forEach(function(d,i){if(i===n)d.classList.add("on");else d.classList.remove("on");});
+  SLI=n;
+}
+
+function startAuto(){ST=setInterval(function(){goslide((SLI+1)%4);},4000);}
+startAuto();
+
+function buildTrending(){
+  var tp=P.filter(function(p){
+    return p.tags.indexOf("mundial")>-1||p.tags.indexOf("selección")>-1||p.tags.indexOf("fútbol")>-1||p.tags.indexOf("2026")>-1;
+  }).slice(0,8);
+  document.getElementById("tsc").innerHTML=tp.map(function(p){
+    return "<div class=\"tc\" onclick=\"openM("+p.id+")\"><img src=\""+p.img+"\" alt=\""+p.name+"\" onerror=\"this.src=''\"><div class=\"tcb\"><div class=\"tcn\">"+p.name+"</div><div class=\"tcp\">$"+p.price.toLocaleString("es-MX")+"</div></div></div>";
+  }).join("");
+}
+buildTrending();
+
+function toggleLang(){
+  LANG=LANG==="es"?"en":"es";
+  document.getElementById("lb").textContent=LANG==="es"?"🌐 EN":"🌐 ES";
+}
+</script></body></html>
